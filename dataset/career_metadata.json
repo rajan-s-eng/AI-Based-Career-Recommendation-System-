@@ -1,0 +1,273 @@
+{
+  "AI / ML Engineer": {
+    "domain": "Artificial Intelligence & Engineering",
+    "summary": "Designs, trains, evaluates, and deploys machine learning and deep learning models into scalable production systems.",
+    "demand": "Very High",
+    "growth_outlook": "+26% (2024–2034)",
+    "salary_range_inr": "8–28 LPA",
+    "salary_range_usd": "$110k–$185k",
+    "core_skills": ["Python", "Machine Learning", "Deep Learning", "PyTorch", "TensorFlow", "SQL", "MLOps", "Statistics"],
+    "interests": ["Artificial Intelligence", "Research", "Problem Solving", "Automation"],
+    "roadmap": [
+      "Master Python, linear algebra, probability, and statistics fundamentals.",
+      "Build supervised and unsupervised ML pipelines using scikit-learn.",
+      "Learn deep learning frameworks (PyTorch/TensorFlow) for NLP and computer vision.",
+      "Deploy models with Docker, FastAPI, monitoring, and CI/CD (MLOps)."
+    ],
+    "certifications": ["AWS Machine Learning Specialty", "DeepLearning.AI ML Specialization", "TensorFlow Developer"],
+    "accent": "#7C3AED"
+  },
+  "Data Scientist": {
+    "domain": "Data & Analytics",
+    "summary": "Extracts actionable insights from complex datasets using statistical modeling, experimentation, and predictive analytics.",
+    "demand": "Very High",
+    "growth_outlook": "+23% (2024–2034)",
+    "salary_range_inr": "7–25 LPA",
+    "salary_range_usd": "$105k–$170k",
+    "core_skills": ["Python", "Statistics", "SQL", "Machine Learning", "Data Visualization", "Pandas", "R", "A/B Testing"],
+    "interests": ["Data Science", "Research", "Analytics", "Problem Solving"],
+    "roadmap": [
+      "Develop fluency in SQL, Pandas, NumPy, and exploratory data analysis.",
+      "Strengthen hypothesis testing, regression, and Bayesian inference.",
+      "Create compelling dashboards and stakeholder narratives with Matplotlib/Tableau.",
+      "Publish end-to-end case studies solving real business forecasting problems."
+    ],
+    "certifications": ["Google Advanced Data Analytics", "IBM Data Science Professional", "Microsoft DP-100"],
+    "accent": "#6366F1"
+  },
+  "Software Developer": {
+    "domain": "Software Engineering",
+    "summary": "Architects, writes, tests, and maintains reliable backend services, desktop software, and core application systems.",
+    "demand": "High",
+    "growth_outlook": "+17% (2024–2034)",
+    "salary_range_inr": "6–22 LPA",
+    "salary_range_usd": "$95k–$155k",
+    "core_skills": ["Python", "Java", "C++", "Data Structures", "Algorithms", "Git", "SQL", "System Design"],
+    "interests": ["Software Engineering", "Problem Solving", "Technology", "Architecture"],
+    "roadmap": [
+      "Solidify programming fundamentals in Python, Java, or C++.",
+      "Practice data structures, algorithms, and clean OOP design patterns.",
+      "Learn relational databases, REST APIs, Git workflows, and automated testing.",
+      "Study distributed systems, caching, and scalable architecture."
+    ],
+    "certifications": ["Oracle Java Certified Professional", "AWS Certified Developer", "GitHub Foundations"],
+    "accent": "#4F46E5"
+  },
+  "Full-Stack Web Developer": {
+    "domain": "Web & Product Engineering",
+    "summary": "Builds end-to-end web applications covering responsive user interfaces, server APIs, databases, and cloud deployment.",
+    "demand": "High",
+    "growth_outlook": "+16% (2024–2034)",
+    "salary_range_inr": "5–20 LPA",
+    "salary_range_usd": "$90k–$145k",
+    "core_skills": ["JavaScript", "TypeScript", "React", "Node.js", "HTML/CSS", "SQL", "REST APIs", "Git"],
+    "interests": ["Web Development", "Design", "Technology", "Product Building"],
+    "roadmap": [
+      "Master semantic HTML, modern CSS, responsive layouts, and JavaScript ES6+.",
+      "Build interactive frontends with React/Next.js and TypeScript.",
+      "Develop secure REST/GraphQL backends using Node.js, Django, or Flask.",
+      "Deploy full-stack projects with authentication, PostgreSQL, and CI/CD."
+    ],
+    "certifications": ["Meta Front-End Developer", "Meta Back-End Developer", "AWS Cloud Practitioner"],
+    "accent": "#8B5CF6"
+  },
+  "Cybersecurity Analyst": {
+    "domain": "Security & Infrastructure",
+    "summary": "Protects networks, cloud systems, and applications from cyber threats through monitoring, risk assessment, and incident response.",
+    "demand": "Very High",
+    "growth_outlook": "+29% (2024–2034)",
+    "salary_range_inr": "6–22 LPA",
+    "salary_range_usd": "$100k–$160k",
+    "core_skills": ["Network Security", "Linux", "Ethical Hacking", "SIEM", "Cryptography", "Python", "Risk Assessment", "Cloud Security"],
+    "interests": ["Cybersecurity", "Problem Solving", "Forensics", "Networking"],
+    "roadmap": [
+      "Learn TCP/IP networking, Linux administration, and operating system internals.",
+      "Understand OWASP Top 10 vulnerabilities, threat modeling, and cryptography.",
+      "Practice hands-on labs with Wireshark, Nmap, Burp Suite, and SIEM tools.",
+      "Prepare for industry security certifications and SOC incident workflows."
+    ],
+    "certifications": ["CompTIA Security+", "Certified Ethical Hacker (CEH)", "ISC2 SSCP"],
+    "accent": "#0EA5E9"
+  },
+  "Cloud & DevOps Engineer": {
+    "domain": "Cloud & Reliability",
+    "summary": "Automates infrastructure, CI/CD pipelines, container orchestration, and observability across cloud environments.",
+    "demand": "Very High",
+    "growth_outlook": "+21% (2024–2034)",
+    "salary_range_inr": "7–26 LPA",
+    "salary_range_usd": "$105k–$170k",
+    "core_skills": ["AWS", "Docker", "Kubernetes", "Linux", "Terraform", "CI/CD", "Python", "Monitoring"],
+    "interests": ["Cloud Computing", "Automation", "Infrastructure", "Technology"],
+    "roadmap": [
+      "Build deep familiarity with Linux shell scripting, Git, and networking.",
+      "Containerize applications with Docker and orchestrate using Kubernetes.",
+      "Master Infrastructure-as-Code with Terraform and cloud services (AWS/GCP/Azure).",
+      "Implement automated CI/CD, logging, metrics, and SRE incident playbooks."
+    ],
+    "certifications": ["AWS Solutions Architect Associate", "CKA (Kubernetes Administrator)", "HashiCorp Terraform Associate"],
+    "accent": "#6366F1"
+  },
+  "Mobile App Developer": {
+    "domain": "Mobile & Client Engineering",
+    "summary": "Creates high-performance native and cross-platform mobile applications for Android and iOS devices.",
+    "demand": "High",
+    "growth_outlook": "+15% (2024–2034)",
+    "salary_range_inr": "5–19 LPA",
+    "salary_range_usd": "$92k–$148k",
+    "core_skills": ["Kotlin", "Swift", "Flutter", "React Native", "REST APIs", "UI Design", "Git", "Mobile Testing"],
+    "interests": ["Mobile Apps", "Product Building", "Design", "Technology"],
+    "roadmap": [
+      "Choose a primary track: Kotlin (Android), Swift (iOS), or Flutter/React Native.",
+      "Learn mobile architecture patterns (MVVM/Clean), state management, and offline sync.",
+      "Integrate REST APIs, push notifications, authentication, and device sensors.",
+      "Ship polished apps with automated tests to Google Play / App Store."
+    ],
+    "certifications": ["Google Associate Android Developer", "Meta React Native Specialist", "Apple App Dev with Swift"],
+    "accent": "#EC4899"
+  },
+  "UX / UI Designer": {
+    "domain": "Design & Human Experience",
+    "summary": "Crafts intuitive, accessible, and visually cohesive digital products backed by user research, wireframing, and prototyping.",
+    "demand": "High",
+    "growth_outlook": "+14% (2024–2034)",
+    "salary_range_inr": "5–18 LPA",
+    "salary_range_usd": "$85k–$140k",
+    "core_skills": ["Figma", "User Research", "Wireframing", "Prototyping", "Design Systems", "Accessibility", "Visual Design", "HTML/CSS"],
+    "interests": ["Design", "Creativity", "Psychology", "Product Building"],
+    "roadmap": [
+      "Study visual hierarchy, typography, color theory, and WCAG accessibility.",
+      "Master Figma components, auto-layout, interactive prototyping, and design tokens.",
+      "Conduct user interviews, journey mapping, and moderated usability tests.",
+      "Curate a portfolio with 3–4 end-to-end UX case studies showing measurable impact."
+    ],
+    "certifications": ["Google UX Design Professional", "NN/g UX Certification", "Interaction Design Foundation"],
+    "accent": "#DB2777"
+  },
+  "Product Manager": {
+    "domain": "Product & Strategy",
+    "summary": "Aligns user needs, business goals, and engineering execution to define product vision, roadmaps, and launch outcomes.",
+    "demand": "High",
+    "growth_outlook": "+13% (2024–2034)",
+    "salary_range_inr": "10–30 LPA",
+    "salary_range_usd": "$115k–$180k",
+    "core_skills": ["Product Strategy", "Agile", "Data Analysis", "Communication", "User Research", "Roadmapping", "SQL", "Stakeholder Management"],
+    "interests": ["Leadership", "Business", "Product Building", "Strategy"],
+    "roadmap": [
+      "Learn agile delivery, PRD writing, prioritization frameworks (RICE/MoSCoW).",
+      "Build fluency in product metrics, funnels, cohorts, and SQL basics.",
+      "Practice customer discovery interviews and competitive market analysis.",
+      "Lead cross-functional initiatives and measure post-launch KPIs."
+    ],
+    "certifications": ["Pragmatic Institute Certified", "Scrum Alliance CSPO", "Reforge Product Strategy"],
+    "accent": "#9333EA"
+  },
+  "Business Intelligence Analyst": {
+    "domain": "Data & Business Operations",
+    "summary": "Transforms enterprise operational data into executive dashboards, KPI trackers, and strategic reporting frameworks.",
+    "demand": "High",
+    "growth_outlook": "+15% (2024–2034)",
+    "salary_range_inr": "5–16 LPA",
+    "salary_range_usd": "$82k–$128k",
+    "core_skills": ["SQL", "Power BI", "Tableau", "Excel", "Data Visualization", "Data Modeling", "Communication", "Business Analysis"],
+    "interests": ["Analytics", "Business", "Data Science", "Finance"],
+    "roadmap": [
+      "Master advanced Excel modeling, pivot tables, and complex SQL joins/windows.",
+      "Build interactive KPI dashboards in Power BI (DAX) or Tableau.",
+      "Learn dimensional modeling (star schema) and ETL fundamentals.",
+      "Translate business questions into clear executive data stories."
+    ],
+    "certifications": ["Microsoft Power BI Data Analyst (PL-300)", "Tableau Desktop Specialist", "Google Data Analytics"],
+    "accent": "#2563EB"
+  },
+  "Data Engineer": {
+    "domain": "Data Infrastructure",
+    "summary": "Builds and optimizes resilient ETL/ELT data pipelines, data warehouses, and streaming platforms for analytics and AI.",
+    "demand": "Very High",
+    "growth_outlook": "+24% (2024–2034)",
+    "salary_range_inr": "8–26 LPA",
+    "salary_range_usd": "$108k–$172k",
+    "core_skills": ["SQL", "Python", "Apache Spark", "Airflow", "ETL", "AWS", "Data Modeling", "Docker"],
+    "interests": ["Data Science", "Infrastructure", "Cloud Computing", "Automation"],
+    "roadmap": [
+      "Master SQL query optimization, Python scripting, and relational database internals.",
+      "Build batch and streaming pipelines using Apache Spark, Kafka, and Airflow.",
+      "Learn cloud data warehouses (BigQuery, Snowflake, Redshift) and dbt.",
+      "Focus on data quality, lineage, partitioning, and cost optimization."
+    ],
+    "certifications": ["AWS Data Engineer Associate", "Databricks Data Engineer Associate", "Google Professional Data Engineer"],
+    "accent": "#4338CA"
+  },
+  "Robotics & Embedded Engineer": {
+    "domain": "Hardware & Cyber-Physical Systems",
+    "summary": "Develops firmware, control algorithms, sensor integrations, and autonomous systems for robotics and IoT devices.",
+    "demand": "Moderate-High",
+    "growth_outlook": "+12% (2024–2034)",
+    "salary_range_inr": "6–20 LPA",
+    "salary_range_usd": "$95k–$152k",
+    "core_skills": ["C++", "Python", "Embedded Systems", "ROS", "Linux", "Microcontrollers", "Control Systems", "Circuit Design"],
+    "interests": ["Robotics", "Hardware", "Automation", "Artificial Intelligence"],
+    "roadmap": [
+      "Build strong fundamentals in C/C++, microcontrollers (STM32/ESP32/Arduino), and electronics.",
+      "Understand RTOS concepts, serial protocols (SPI/I2C/CAN), and sensor fusion.",
+      "Learn ROS 2, kinematics, SLAM, and Gazebo simulation.",
+      "Integrate computer vision and edge AI models onto embedded boards."
+    ],
+    "certifications": ["ROS 2 Developer Certificate", "ARM Accredited Engineer", "NVIDIA Jetson AI Specialist"],
+    "accent": "#0D9488"
+  },
+  "Digital Marketing Specialist": {
+    "domain": "Growth & Communications",
+    "summary": "Drives customer acquisition, brand awareness, and conversion through SEO, paid media, content strategy, and analytics.",
+    "demand": "Moderate-High",
+    "growth_outlook": "+10% (2024–2034)",
+    "salary_range_inr": "4–14 LPA",
+    "salary_range_usd": "$65k–$112k",
+    "core_skills": ["SEO", "Content Strategy", "Social Media", "Google Analytics", "Copywriting", "Communication", "A/B Testing", "Paid Ads"],
+    "interests": ["Marketing", "Creativity", "Communication", "Business"],
+    "roadmap": [
+      "Learn SEO fundamentals, keyword research, and conversion-focused copywriting.",
+      "Master Google Analytics 4, Search Console, and campaign attribution.",
+      "Run structured paid acquisition experiments on Google and social platforms.",
+      "Track CAC, ROAS, and lifecycle retention metrics across funnels."
+    ],
+    "certifications": ["Google Ads Certification", "Google Analytics Certification", "HubSpot Content Marketing"],
+    "accent": "#E11D48"
+  },
+  "Financial Analyst": {
+    "domain": "Finance & Quantitative Strategy",
+    "summary": "Evaluates financial performance, builds valuation models, manages risk, and advises investment and budgeting decisions.",
+    "demand": "High",
+    "growth_outlook": "+11% (2024–2034)",
+    "salary_range_inr": "6–22 LPA",
+    "salary_range_usd": "$85k–$145k",
+    "core_skills": ["Excel", "Financial Modeling", "Statistics", "SQL", "Data Analysis", "Communication", "Accounting", "Risk Assessment"],
+    "interests": ["Finance", "Analytics", "Business", "Strategy"],
+    "roadmap": [
+      "Master accounting statements, corporate finance, and ratio analysis.",
+      "Build three-statement, DCF, and sensitivity models in Excel.",
+      "Augment reporting speed with SQL, Power BI, and Python automation.",
+      "Pursue structured credentials and practice equity/FP&A case studies."
+    ],
+    "certifications": ["CFA Level I / Charter", "FMVA (Corporate Finance Institute)", "Bloomberg Market Concepts"],
+    "accent": "#059669"
+  },
+  "Healthcare Informatics Specialist": {
+    "domain": "HealthTech & Life Sciences",
+    "summary": "Bridges clinical workflows, electronic health records, and data analytics to improve patient care and hospital operations.",
+    "demand": "High",
+    "growth_outlook": "+18% (2024–2034)",
+    "salary_range_inr": "6–19 LPA",
+    "salary_range_usd": "$88k–$142k",
+    "core_skills": ["SQL", "Data Analysis", "Healthcare Systems", "Python", "Statistics", "Communication", "Data Privacy", "Data Visualization"],
+    "interests": ["Healthcare", "Data Science", "Research", "Analytics"],
+    "roadmap": [
+      "Learn EHR systems, HL7/FHIR interoperability standards, and HIPAA/privacy rules.",
+      "Build strong SQL, statistics, and clinical dashboarding skills.",
+      "Analyze quality-of-care, readmission, and operational efficiency datasets.",
+      "Collaborate with clinicians to translate workflows into reliable digital tools."
+    ],
+    "certifications": ["HIMSS CAHIMS", "AHIMA RHIA", "Google Data Analytics"],
+    "accent": "#7C3AED"
+  }
+}
+

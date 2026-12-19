@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareerLens AI — Career Recommendation System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Fira+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <!-- Sticky Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">CareerLens AI</div>
+          <div class="brand-sub">AI-Based Career Recommendation System</div>
+        </div>
+      </a>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Primary navigation">
+        <button class="nav-tab active" data-tab="predictor" role="tab" aria-selected="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg>
+          Career Predictor
+        </button>
+        <button class="nav-tab" data-tab="analytics" role="tab" aria-selected="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+          Model Analytics
+        </button>
+        <button class="nav-tab" data-tab="careers" role="tab" aria-selected="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          Explore Careers
+        </button>
+        <button class="nav-tab" data-tab="dataset" role="tab" aria-selected="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          Dataset Explorer
+        </button>
+      </nav>
+
+      <div class="model-pill" title="Active trained classifier">
+        {{ metrics.best_model }} &middot; {{ "%.1f"|format(metrics.best_metrics.test_accuracy * 100) }}% Acc
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Strip -->
+    <section class="hero-strip">
+      <div>
+        <div class="hero-eyebrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Hybrid Machine Learning + Skill-Gap Engine
+        </div>
+        <h1>Discover Your Best-Fit Career Path</h1>
+        <p>
+          Combine your academic background, technical &amp; soft skills, personal interests, and aptitude profile to receive ranked ML predictions, transparent skill-gap analysis, salary outlooks, and actionable learning roadmaps.
+        </p>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value">{{ "%.1f"|format(metrics.best_metrics.test_accuracy * 100) }}%</div>
+          <div class="kpi-label">Held-Out Test Accuracy</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">{{ "%.1f"|format(metrics.best_metrics.cv_accuracy_mean * 100) }}%</div>
+          <div class="kpi-label">5-Fold CV Accuracy</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">{{ metrics.dataset_summary.rows }}</div>
+          <div class="kpi-label">Labeled Candidate Records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">{{ metrics.dataset_summary.careers }}</div>
+          <div class="kpi-label">Modern Career Tracks</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1: PREDICTOR -->
+    <section id="tab-predictor" class="tab-panel active">
+      <div class="predictor-layout">
+        <!-- Input Form Card -->
+        <aside class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                Candidate Profile Assessment
+              </h2>
+              <p class="card-subtitle">Fill in your details or pick a sample persona below.</p>
+            </div>
+          </div>
+
+          <div class="persona-row">
+            <span class="persona-label">Quick Demo Personas</span>
+            {% for key, p in personas.items() %}
+              <button type="button" class="persona-btn" data-persona="{{ key }}">{{ p.label }}</button>
+            {% endfor %}
+          </div>
+
+          <form id="career-form">
+            <div class="form-section">
+              <h3 class="form-section-title">1. Education &amp; Background</h3>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="age">Age</label>
+                  <input type="number" id="age" name="age" min="16" max="65" value="22" required />
+                </div>
+                <div class="field">
+                  <label for="cgpa">CGPA (out of 10)</label>
+                  <input type="number" id="cgpa" name="cgpa" min="4" max="10" step="0.1" value="8.5" required />
+                </div>
+                <div class="field">
+                  <label for="education_level">Education Level</label>
+                  <select id="education_level" name="education_level">
+                    {% for edu in options.education_levels %}
+                      <option value="{{ edu }}" {% if edu == "Bachelor's" %}selected{% endif %}>{{ edu }}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="experience_years">Experience (Years)</label>
+                  <input type="number" id="experience_years" name="experience_years" min="0" max="35" step="0.5" value="1.0" required />
+                </div>
+                <div class="field span-2">
+                  <label for="academic_stream">Academic Stream</label>
+                  <select id="academic_stream" name="academic_stream">
+                    {% for st in options.academic_streams %}
+                      <option value="{{ st }}" {% if st == "Computer Science" %}selected{% endif %}>{{ st }}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3 class="form-section-title">2. Technical &amp; Soft Skills (<span id="skill-count">0</span> selected)</h3>
+              <div class="chip-group" id="skills-chips">
+                {% for skill in options.skills %}
+                  <button type="button" class="chip" data-value="{{ skill }}">{{ skill }}</button>
+                {% endfor %}
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3 class="form-section-title">3. Areas of Interest (<span id="interest-count">0</span> selected)</h3>
+              <div class="chip-group" id="interests-chips">
+                {% for item in options.interests %}
+                  <button type="button" class="chip" data-value="{{ item }}">{{ item }}</button>
+                {% endfor %}
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3 class="form-section-title">4. Self-Assessed Aptitude (1–10 Scale)</h3>
+              <div class="slider-grid">
+                {% for col, label in aptitude_fields %}
+                  <div class="slider-item">
+                    <div class="slider-header">
+                      <label for="{{ col }}">{{ label }}</label>
+                      <span class="slider-val" id="val-{{ col }}">5.0</span>
+                    </div>
+                    <input type="range" id="{{ col }}" name="{{ col }}" min="1" max="10" step="0.1" value="5.0" data-slider-target="val-{{ col }}" />
+                  </div>
+                {% endfor %}
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary" id="predict-btn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              Generate Career Recommendations
+            </button>
+          </form>
+        </aside>
+
+        <!-- Results Panel -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                Top 5 Recommended Careers
+              </h2>
+              <p class="card-subtitle" id="results-subtitle">Ranked using {{ metrics.best_model }} probabilities combined with skill-gap alignment.</p>
+            </div>
+          </div>
+
+          <div id="results-container" class="results-stack">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: MODEL ANALYTICS -->
+    <section id="tab-analytics" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Machine Learning Model Benchmark</h2>
+            <p class="card-subtitle">
+              Evaluated with Stratified 5-Fold Cross-Validation ({{ metrics.dataset_summary.train_size }} train rows) and an independent 20% held-out test split ({{ metrics.dataset_summary.test_size }} rows).
+            </p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Algorithm</th>
+                <th>5-Fold CV Accuracy</th>
+                <th>Test Accuracy</th>
+                <th>Macro Precision</th>
+                <th>Macro Recall</th>
+                <th>Macro F1-Score</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in metrics.model_comparison %}
+                <tr class="{% if row.model == metrics.best_model %}best-row{% endif %}">
+                  <td>
+                    <strong>{{ row.model }}</strong>
+                    {% if row.model == metrics.best_model %}
+                      <span class="badge-best">Selected</span>
+                    {% endif %}
+                  </td>
+                  <td class="mono">{{ "%.2f"|format(row.cv_accuracy_mean * 100) }}% &plusmn; {{ "%.2f"|format(row.cv_accuracy_std * 100) }}%</td>
+                  <td class="mono"><strong>{{ "%.2f"|format(row.test_accuracy * 100) }}%</strong></td>
+                  <td class="mono">{{ "%.2f"|format(row.test_precision_macro * 100) }}%</td>
+                  <td class="mono">{{ "%.2f"|format(row.test_recall_macro * 100) }}%</td>
+                  <td class="mono">{{ "%.2f"|format(row.test_f1_macro * 100) }}%</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="analytics-grid">
+        <div class="chart-card">
+          <h3>Model Comparison</h3>
+          <p>Side-by-side comparison of CV accuracy, test accuracy, and macro F1 across 4 classifiers.</p>
+          <img src="{{ url_for('static', filename='charts/model_comparison.png') }}" alt="Model comparison bar chart" />
+        </div>
+        <div class="chart-card">
+          <h3>Feature Importance</h3>
+          <p>Top 16 predictive features ranked by Random Forest impurity reduction.</p>
+          <img src="{{ url_for('static', filename='charts/feature_importance.png') }}" alt="Top feature importances chart" />
+        </div>
+        <div class="chart-card">
+          <h3>Confusion Matrix ({{ metrics.best_model }})</h3>
+          <p>Held-out test predictions across all 15 career classes (n = {{ metrics.dataset_summary.test_size }}).</p>
+          <img src="{{ url_for('static', filename='charts/confusion_matrix.png') }}" alt="Confusion matrix heatmap" />
+        </div>
+        <div class="chart-card">
+          <h3>Aptitude Profile Heatmap</h3>
+          <p>Mean aptitude trait score (1–10 scale) observed for each career track in the dataset.</p>
+          <img src="{{ url_for('static', filename='charts/aptitude_heatmap.png') }}" alt="Career aptitude heatmap" />
+        </div>
+        <div class="chart-card wide">
+          <h3>Dataset Class Distribution</h3>
+          <p>Balanced representation across all 15 modern career roles ({{ metrics.dataset_summary.rows }} total records, {{ metrics.dataset_summary.missing_values }} missing values).</p>
+          <img src="{{ url_for('static', filename='charts/class_distribution.png') }}" alt="Career class distribution chart" />
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: EXPLORE CAREERS -->
+    <section id="tab-careers" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Career Directory ({{ metrics.dataset_summary.careers }} Tracks)</h2>
+            <p class="card-subtitle">Browse core skills, salary ranges, growth outlook, and certifications for every supported role.</p>
+          </div>
+        </div>
+        <div class="filter-bar">
+          <input type="search" id="career-search" class="filter-input" placeholder="Search by career title, domain, or skill (e.g., Python, Figma, SQL)..." />
+        </div>
+        <div id="careers-grid" class="careers-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: DATASET EXPLORER -->
+    <section id="tab-dataset" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Dataset Explorer (Kaggle-Schema CSV)</h2>
+            <p class="card-subtitle">
+              Inspecting <code>dataset/career_recommendation_dataset.csv</code> &mdash; {{ metrics.dataset_summary.rows }} rows &times; {{ metrics.dataset_summary.columns }} columns, Avg CGPA {{ metrics.dataset_summary.avg_cgpa }}.
+            </p>
+          </div>
+          <select id="dataset-filter" style="border:1px solid var(--color-border-strong);border-radius:8px;padding:7px 10px;font-family:inherit;font-size:0.84rem;">
+            <option value="">All 15 Careers</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table id="dataset-table">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="pagination-bar">
+          <span id="dataset-page-info">Loading...</span>
+          <div style="display:flex;gap:8px;">
+            <button class="btn-secondary" id="ds-prev">Previous</button>
+            <button class="btn-secondary" id="ds-next">Next</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span><strong>CareerLens AI</strong> &mdash; AI-Based Career Recommendation System</span>
+    <span>Built with Python, scikit-learn, Flask &middot; Dataset: <code>career_recommendation_dataset.csv</code></span>
+  </footer>
+
+  <script>
+    window.__INITIAL_PERSONAS__ = {{ personas | tojson }};
+  </script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+{
+  "dataset_summary": {
+    "rows": 1500,
+    "columns": 19,
+    "careers": 15,
+    "train_size": 1200,
+    "test_size": 300,
+    "education_levels": [
+      "Bachelor's",
+      "Diploma",
+      "MBA",
+      "Master's",
+      "PhD"
+    ],
+    "academic_streams": [
+      "Arts & Media",
+      "Business",
+      "Commerce",
+      "Computer Science",
+      "Data Science",
+      "Design",
+      "Economics",
+      "Electronics",
+      "Engineering",
+      "Healthcare & Bio",
+      "Information Technology",
+      "Mathematics",
+      "Mechanical",
+      "Psychology"
+    ],
+    "missing_values": 0,
+    "avg_cgpa": 7.9
+  },
+  "best_model": "Random Forest",
+  "best_metrics": {
+    "model": "Random Forest",
+    "cv_accuracy_mean": 0.97,
+    "cv_accuracy_std": 0.0089,
+    "test_accuracy": 0.9767,
+    "test_precision_macro": 0.9774,
+    "test_recall_macro": 0.9767,
+    "test_f1_macro": 0.9765
+  },
+  "model_comparison": [
+    {
+      "model": "Logistic Regression",
+      "cv_accuracy_mean": 0.9383,
+      "cv_accuracy_std": 0.0127,
+      "test_accuracy": 0.9367,
+      "test_precision_macro": 0.9369,
+      "test_recall_macro": 0.9367,
+      "test_f1_macro": 0.9361
+    },
+    {
+      "model": "Random Forest",
+      "cv_accuracy_mean": 0.97,
+      "cv_accuracy_std": 0.0089,
+      "test_accuracy": 0.9767,
+      "test_precision_macro": 0.9774,
+      "test_recall_macro": 0.9767,
+      "test_f1_macro": 0.9765
+    },
+    {
+      "model": "Support Vector Machine",
+      "cv_accuracy_mean": 0.7292,
+      "cv_accuracy_std": 0.0266,
+      "test_accuracy": 0.7333,
+      "test_precision_macro": 0.7404,
+      "test_recall_macro": 0.7333,
+      "test_f1_macro": 0.733
+    },
+    {
+      "model": "Neural Network (MLP)",
+      "cv_accuracy_mean": 0.96,
+      "cv_accuracy_std": 0.0042,
+      "test_accuracy": 0.9733,
+      "test_precision_macro": 0.974,
+      "test_recall_macro": 0.9733,
+      "test_f1_macro": 0.9734
+    }
+  ],
+  "top_features": [
+    {
+      "feature": "Security Score",
+      "importance": 0.0145
+    },
+    {
+      "feature": "Skill/Interest: healthcare",
+      "importance": 0.0133
+    },
+    {
+      "feature": "Design Score",
+      "importance": 0.013
+    },
+    {
+      "feature": "Business Score",
+      "importance": 0.0129
+    },
+    {
+      "feature": "Python Score",
+      "importance": 0.0129
+    },
+    {
+      "feature": "Cloud Score",
+      "importance": 0.0121
+    },
+    {
+      "feature": "Skill/Interest: data",
+      "importance": 0.011
+    },
+    {
+      "feature": "Web Dev Score",
+      "importance": 0.011
+    },
+    {
+      "feature": "Skill/Interest: mobile",
+      "importance": 0.0105
+    },
+    {
+      "feature": "Data Analysis Score",
+      "importance": 0.0097
+    },
+    {
+      "feature": "Math Stats Score",
+      "importance": 0.0086
+    },
+    {
+      "feature": "Skill/Interest: design",
+      "importance": 0.0081
+    },
+    {
+      "feature": "Skill/Interest: ros",
+      "importance": 0.0079
+    },
+    {
+      "feature": "Leadership Score",
+      "importance": 0.0077
+    },
+    {
+      "feature": "Communication Score",
+      "importance": 0.0076
+    },
+    {
+      "feature": "Skill/Interest: systems",
+      "importance": 0.0075
+    }
+  ],
+  "per_class_report": {
+    "AI / ML Engineer": {
+      "precision": 0.9524,
+      "recall": 1.0,
+      "f1_score": 0.9756,
+      "support": 20
+    },
+    "Business Intelligence Analyst": {
+      "precision": 0.9474,
+      "recall": 0.9,
+      "f1_score": 0.9231,
+      "support": 20
+    },
+    "Cloud & DevOps Engineer": {
+      "precision": 1.0,
+      "recall": 0.95,
+      "f1_score": 0.9744,
+      "support": 20
+    },
+    "Cybersecurity Analyst": {
+      "precision": 0.9524,
+      "recall": 1.0,
+      "f1_score": 0.9756,
+      "support": 20
+    },
+    "Data Engineer": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 20
+    },
+    "Data Scientist": {
+      "precision": 0.9524,
+      "recall": 1.0,
+      "f1_score": 0.9756,
+      "support": 20
+    },
+    "Digital Marketing Specialist": {
+      "precision": 0.9524,
+      "recall": 1.0,
+      "f1_score": 0.9756,
+      "support": 20
+    },
+    "Financial Analyst": {
+      "precision": 1.0,
+      "recall": 0.95,
+      "f1_score": 0.9744,
+      "support": 20
+    },
+    "Full-Stack Web Developer": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 20
+    },
+    "Healthcare Informatics Specialist": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 20
+    },
+    "Mobile App Developer": {
+      "precision": 1.0,
+      "recall": 0.9,
+      "f1_score": 0.9474,
+      "support": 20
+    },
+    "Product Manager": {
+      "precision": 1.0,
+      "recall": 0.95,
+      "f1_score": 0.9744,
+      "support": 20
+    },
+    "Robotics & Embedded Engineer": {
+      "precision": 0.9524,
+      "recall": 1.0,
+      "f1_score": 0.9756,
+      "support": 20
+    },
+    "Software Developer": {
+      "precision": 0.9524,
+      "recall": 1.0,
+      "f1_score": 0.9756,
+      "support": 20
+    },
+    "UX / UI Designer": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 20
+    }
+  },
+  "charts": [
+    "class_distribution.png",
+    "model_comparison.png",
+    "confusion_matrix.png",
+    "feature_importance.png",
+    "aptitude_heatmap.png"
+  ]
+}
